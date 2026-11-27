@@ -1,0 +1,88 @@
+REST/SOAP pattern
+Integration engineering
+DevOps Pipeline
+C# or python
+
+SharePoint = >
+
+Types of SharePoint sites and their uses
+Permission and security
+governance
+Agile methodologies
+Limitations
+managed metadata
+Search
+Taxonomy
+Migration
+monitor and improve performance of a SharePoint site
+How do you know that SharePoint site is working slow?
+External sharing policies
+PowerShell
+Delete policies
+Administration
+
+
+
+SPFx =>
+
+Solution structure
+config
+package management
+state vs props
+useMemo, React.Memo, useContext
+Optimizations
+communications between webparts- all approaches - events, using dynamic data interface, common data source, URL
+External JavaScript file inclusion(External script injection) - how too use externals from config, how typescript converts to JavaScript
+Deployment stages
+App catalog
+solution versioning - how it works while deployment
+how to use CDN and how to manage the assets
+life cycle of react and SPFx webpart
+How webpart gets loaded on web page
+Implement SDLC and design scalable apps
+Logging
+Error handling
+Extensions
+Adaptive cards
+pnpjs vs httpclient vs httpGraphClient
+Integrate Graph API
+Get data from different sites - what change in context and what permissions needed?
+CI/CD
+
+
+
+
+
+
+Power Automate =>
+
+Retry Policies
+custom connectors
+parent child flows
+Trigger types and how it can be used - like Http trigger can take file? how manual trigger can be used?
+connection with power apps - like what type of data can be send or received?
+Interaction with other power automate flows and services(Internal or external)
+Limitations of actions and how can we overcome them? - like get item limit, concurrency issue or required field data while update
+Error handling
+Administration
+
+
+Power Apps => 
+
+Model driven vs canvas app vs code apps
+Dataverse - deletion policies like cascade
+permissions and security
+governance
+license management
+COE
+Deployment pipeline (ALM)
+environment management
+migrations
+agile methodologies
+limitations
+concepts like delegation
+validations
+error handling
+security roles, business units
+Functionalities like excel and pdf exports
+Administration

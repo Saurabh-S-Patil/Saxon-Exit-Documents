@@ -1,0 +1,85 @@
+# -----------------------------
+# CONNECT
+# -----------------------------
+Connect-PnPOnline -Url $SiteURL -UseWebLogin
+
+# -----------------------------
+# CONFIG
+# -----------------------------
+$SiteURL = "https://ciplaltd.sharepoint.com/sites/ZA-Quality"
+$ListName = "Quality Operations"
+$ExcelFile = "D:\QualityOperationsZAQualityPermissionsReport.csv"
+ 
+# -----------------------------
+# GET ALL ITEMS (Paged)
+# -----------------------------
+Write-Host "Fetching list items..." -ForegroundColor Cyan
+$ListItems = Get-PnPListItem -List $ListName -PageSize 5000
+ 
+# Output array
+$Report = @()
+ 
+# -----------------------------
+# PROCESS EACH ITEM
+# -----------------------------
+foreach ($Item in $ListItems) {
+ 
+    $ItemTitle = $Item["Title"]
+    $ItemID = $Item.Id
+    $ItemUrl = $Item.FieldValues.FileRef
+ 
+    # Determine if item has unique permissions
+    $HasUniquePermissions = Get-PnPProperty -ClientObject $Item -Property "HasUniqueRoleAssignments"
+ 
+    if ($HasUniquePermissions) {
+ 
+        # Get role assignments
+        $RoleAssignments = Get-PnPProperty -ClientObject $Item -Property RoleAssignments
+ 
+        foreach ($RoleAssignment in $RoleAssignments) {
+ 
+            # Get principal (user/group)
+            $Member = Get-PnPProperty -ClientObject $RoleAssignment -Property Member
+ 
+            # Get roles assigned (Read, Contribute, Full Control, etc.)
+            $Roles = Get-PnPProperty -ClientObject $RoleAssignment -Property RoleDefinitionBindings
+            $RoleNames = ($Roles | Select-Object -ExpandProperty Name) -join "; "
+ 
+            # Add row to report
+            $Report += [PSCustomObject]@{
+                ItemID         = $ItemID
+                Title          = $ItemTitle
+                URL            = $ItemUrl
+                HasUniquePerms = $true
+                Principal      = $Member.Title
+                PrincipalType  = $Member.PrincipalType
+                Permissions    = $RoleNames
+            }
+        }
+ 
+        #Write-Host "Unique Permissions Found: $ItemTitle ($ItemID)" -ForegroundColor Green
+    }
+    else {
+ 
+        # Add inheriting row
+        $Report += [PSCustomObject]@{
+            ItemID         = $ItemID
+            Title          = $ItemTitle
+            URL            = $ItemUrl
+            HasUniquePerms = $false
+            Principal      = ""
+            PrincipalType  = ""
+            Permissions    = ""
+        }
+ 
+        #Write-Host "Inheriting Permissions: $ItemTitle ($ItemID)" -ForegroundColor Yellow
+    }
+}
+ 
+# -----------------------------
+# EXPORT TO EXCEL
+# -----------------------------
+Write-Host "Exporting report to Excel..." -ForegroundColor Cyan
+ 
+$Report | Export-Csv -Path $ExcelFile -NoTypeInformation
+Write-Host "ImportExcel not installed. CSV exported instead: $ExcelFile" -ForegroundColor Yellow
